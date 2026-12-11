@@ -108,10 +108,11 @@ possible; the launcher just doesn't offer it on its own.
   the launcher's tests use accounts in a memory store (`MemoryStore`, and `HORIZON_NO_KEYCHAIN`
   for the CLI and MCP tests, which then have no owner).
 
-## Downloading the game for an owner
+## Downloading the game
 
-Decided 2026-10-27. This is the only exception to "Horizon never downloads the game", and it
-applies only on the player's machine, for an account the owner gate just asked about. The
+Decided 2026-10-27, changed in this fork: no account is asked before the download. This is the
+only exception to "Horizon never downloads the game", and it
+applies only on the player's machine. The
 launcher's "Download and prepare" (`horizon-launcher prepare --download`) fetches the pinned
 version straight from Mojang (`launcher/src/mojang.rs`): the version file, the client jar,
 libraries, the asset index and the assets, each checked against the size and sha1 Mojang lists.

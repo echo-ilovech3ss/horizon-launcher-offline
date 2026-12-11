@@ -289,35 +289,36 @@ impl Launcher {
                 .on_click(cx.listener(|this, _: &ClickEvent, _, cx| {
                     this.add_offline_account(cx);
                 }));
-            body = body.child(
-                div()
-                    .relative()
-                    .mt(px(10.))
-                    .flex()
-                    .flex_col()
-                    .gap(px(10.))
-                    .p(px(18.))
-                    .rounded(px(theme::night::RADIUS_CONTROL))
-                    .bg(plate::alpha(n.card_hi, n.card_hi_alpha))
-                    .border_1()
-                    .border_color(plate::alpha(n.stroke, n.stroke_alpha))
-                    .child(
-                        shell::text(theme::night::CAPTION, shell::c(n.muted))
-                            .font_weight(FontWeight::SEMIBOLD)
-                            .child(tr("Or play offline").to_string()),
-                    )
-                    .child(
-                        div()
-                            .flex()
-                            .items_center()
-                            .gap(px(8.))
-                            .child(field)
-                            .child(play_offline),
-                    )
-                    .children(self.offline_error.clone().map(|e| {
-                        shell::text(theme::night::CAPTION, shell::c(n.danger)).child(e)
-                    })),
-            );
+            body =
+                body.child(
+                    div()
+                        .relative()
+                        .mt(px(10.))
+                        .flex()
+                        .flex_col()
+                        .gap(px(10.))
+                        .p(px(18.))
+                        .rounded(px(theme::night::RADIUS_CONTROL))
+                        .bg(plate::alpha(n.card_hi, n.card_hi_alpha))
+                        .border_1()
+                        .border_color(plate::alpha(n.stroke, n.stroke_alpha))
+                        .child(
+                            shell::text(theme::night::CAPTION, shell::c(n.muted))
+                                .font_weight(FontWeight::SEMIBOLD)
+                                .child(tr("Or play offline").to_string()),
+                        )
+                        .child(
+                            div()
+                                .flex()
+                                .items_center()
+                                .gap(px(8.))
+                                .child(field)
+                                .child(play_offline),
+                        )
+                        .children(self.offline_error.clone().map(|e| {
+                            shell::text(theme::night::CAPTION, shell::c(n.danger)).child(e)
+                        })),
+                );
         }
         let main = match state {
             Shown::Code(uri, _) => {
@@ -622,8 +623,7 @@ impl Launcher {
                     .flex_col()
                     .gap(px(10.))
                     .child(
-                        ui::text(13., FontWeight::MEDIUM, ink::QUIET)
-                            .child(tr("Or play offline")),
+                        ui::text(13., FontWeight::MEDIUM, ink::QUIET).child(tr("Or play offline")),
                     )
                     .child(
                         div()

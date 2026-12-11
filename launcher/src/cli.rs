@@ -740,8 +740,7 @@ enum Cmd {
         /// ATLauncher or GDLauncher (default: the launcher's, then every launcher's default)
         #[arg(long, conflicts_with = "download")]
         minecraft: Option<PathBuf>,
-        /// Download Minecraft from Mojang for the signed-in account that owns it, instead of
-        /// using an install
+        /// Download Minecraft from Mojang instead of using an install
         #[arg(long)]
         download: bool,
         /// The installed version (default: the selected one)
@@ -4073,24 +4072,24 @@ mod tests {
     fn play_takes_an_offline_name_for_one_launch() {
         let cli = Cli::try_parse_from(["horizon-launcher", "play", "--offline", "Steve"]).unwrap();
         match cli.command {
-            Some(Cmd::Play { offline, account, .. }) => {
+            Some(Cmd::Play {
+                offline, account, ..
+            }) => {
                 assert_eq!(offline.as_deref(), Some("Steve"));
                 assert_eq!(account, None);
             }
             _ => panic!("not play"),
         }
         // An offline name and a signed-in account are two different launches.
-        assert!(
-            Cli::try_parse_from([
-                "horizon-launcher",
-                "play",
-                "--offline",
-                "Steve",
-                "--account",
-                "Alex",
-            ])
-            .is_err()
-        );
+        assert!(Cli::try_parse_from([
+            "horizon-launcher",
+            "play",
+            "--offline",
+            "Steve",
+            "--account",
+            "Alex",
+        ])
+        .is_err());
     }
 
     #[test]

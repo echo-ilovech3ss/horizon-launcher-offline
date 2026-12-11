@@ -769,7 +769,7 @@ pub struct Account {
 /// Whether `name` is a valid offline player name: 1 to 16 ASCII printable non-space
 /// characters, as vanilla's `StringUtil.isValidPlayerName` asks.
 pub fn valid_offline_name(name: &str) -> Result<&str, String> {
-    if name.is_empty() || name.len() > 16 || !name.bytes().all(|b| b'!' <= b && b <= b'~') {
+    if name.is_empty() || name.len() > 16 || !name.bytes().all(|b| (b'!'..=b'~').contains(&b)) {
         return Err(
             "Offline names must be 1 to 16 characters, with no spaces or control characters."
                 .into(),
@@ -2244,13 +2244,13 @@ impl Accounts {
     }
 
     /// Whether Play can start: the selected account is offline, or an account here owned
-    /// the game at its last check. Downloads still ask [`Self::has_owner`] alone.
+    /// the game at its last check. Downloads from Mojang ask nobody (see `download_for`).
     pub fn can_play(&self, store: &dyn SecretStore) -> bool {
         self.selected_is_offline() || self.has_owner(store)
     }
 
     /// Whether an account here owned the game at its last check (the keychain's answer, no
-    /// request): what downloads need. Offline accounts own nothing here: they have no
+    /// request). Offline accounts own nothing here: they have no
     /// secrets and never passed an ownership check.
     pub fn has_owner(&self, store: &dyn SecretStore) -> bool {
         // The selected account first: it owning the game ends the search after one account's

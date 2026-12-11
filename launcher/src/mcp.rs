@@ -106,7 +106,9 @@ impl Session {
                 let offline_name = arg_str(args, "offline");
                 let account_who = arg_str(args, "account");
                 if offline_name.is_some() && account_who.is_some() {
-                    return Err("offline and account cannot be combined: say one name to play as.".into());
+                    return Err(
+                        "offline and account cannot be combined: say one name to play as.".into(),
+                    );
                 }
                 let instance = instances::for_launch(arg_str(args, "instance"))?;
                 let tag = instance.resolve_version(arg_str(args, "version"))?;

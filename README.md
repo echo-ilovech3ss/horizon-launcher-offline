@@ -5,6 +5,7 @@ A standalone build of the [Horizon](https://github.com/horizon-rust/horizon) lau
 ## Offline mode
 
 - **Quick start in the UI:** Open the launcher, enter any valid username (1 to 16 printable ASCII characters), and click **Play offline**. It creates an offline profile with the standard Minecraft v3 offline UUID (`OfflinePlayer:<username>`), closes the sign-in screen, and lets you launch into single-player, LAN, and offline-mode (no-auth) servers.
+- **First download:** The first Play (or `horizon-launcher prepare --download`) downloads Minecraft 26.3 from Mojang with no Microsoft sign-in. An offline username is enough.
 - **Account management:** Add, switch, or remove offline accounts anytime from **Settings -> Account** or the top-bar account switcher (supported in both the Classic and Glass looks).
 - **CLI and MCP:**
   - `horizon-launcher account add-offline <username>`

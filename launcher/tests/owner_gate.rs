@@ -94,13 +94,15 @@ fn an_offline_account_added_by_cli_is_listed_and_cannot_refresh() {
 }
 
 #[test]
-fn prepare_download_explains_the_sign_in_requirement() {
+fn prepare_download_tries_mojang_without_signing_in() {
     let root = home("prepare-download");
     std::fs::copy(
         Path::new(env!("CARGO_MANIFEST_DIR")).join("../research-lock.json"),
         root.join("launcher/versions/v2026.10.27.01/research-lock.json"),
     )
     .unwrap();
+    // A dead proxy makes Mojang's version file fail fast, whatever the network here allows: the
+    // point is that the download is tried at all, with nobody signed in.
     let out = launcher(
         &root,
         &["prepare", "--download", "--version", "v2026.10.27.01"],
@@ -110,15 +112,27 @@ fn prepare_download_explains_the_sign_in_requirement() {
     .env("HORIZON_LAUNCHER_TRASH", root.join("trash"))
     .env("HORIZON_LAUNCHER_CLIPBOARD", root.join("clipboard"))
     .env("HORIZON_LAUNCHER_DESKTOP", root.join("desktop"))
+    .env("HTTPS_PROXY", "http://127.0.0.1:9")
+    .env("https_proxy", "http://127.0.0.1:9")
+    .env("ALL_PROXY", "http://127.0.0.1:9")
+    .env("all_proxy", "http://127.0.0.1:9")
+    .env("NO_PROXY", "")
+    .env("no_proxy", "")
     .output()
     .unwrap();
-    assert_eq!(out.status.code(), Some(1), "{}", text(&out));
-    assert!(out.stdout.is_empty(), "{}", text(&out));
-    assert_eq!(
-        String::from_utf8_lossy(&out.stderr).trim(),
-        "error: Sign in with a Microsoft account that owns Minecraft: Java Edition to download 26.3 from Mojang."
+    let said = text(&out);
+    assert_eq!(out.status.code(), Some(1), "{said}");
+    assert!(said.contains("Downloading 26.3 from Mojang"), "{said}");
+    assert!(
+        said.contains("Horizon tried to download 26.3 from Mojang, but:"),
+        "{said}"
     );
-    assert!(!root.join("launcher/minecraft").exists());
+    assert!(
+        !said.contains(
+            "Sign in with a Microsoft account that owns Minecraft: Java Edition to download"
+        ),
+        "{said}"
+    );
     let _ = std::fs::remove_dir_all(&root);
 }
 
